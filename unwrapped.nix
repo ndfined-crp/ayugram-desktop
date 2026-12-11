@@ -91,7 +91,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   meta = with lib; {
     mainProgram = "AyuGram";
-    maintainers = with maintainers; [kaeeraa s0me1newithhand7s];
+    maintainers = with maintainers; [fractal-l s0me1newithhand7s];
     platforms = with platforms; builtins.filter (x: x != darwin) all;
     description = "Desktop Telegram client with good customization and Ghost mode.";
     license = licenses.gpl3Only;
