@@ -92,7 +92,11 @@ stdenv.mkDerivation (finalAttrs: {
   meta = with lib; {
     mainProgram = "AyuGram";
     maintainers = with maintainers; [fractal-l s0me1newithhand7s];
-    platforms = with platforms; builtins.filter (x: x != darwin) all;
+    platforms = [
+      "x86_64-linux"
+      "aarch64-linux"
+      "aarch64-darwin"
+    ];
     description = "Desktop Telegram client with good customization and Ghost mode.";
     license = licenses.gpl3Only;
     homepage = "https://ayugram.one";
