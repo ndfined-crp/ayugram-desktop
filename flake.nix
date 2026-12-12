@@ -22,7 +22,9 @@
   in {
     packages = forEachSystem (system: let
       pkgs = import nixpkgs {inherit system;};
-      ayugram-desktop = pkgs.kdePackages.callPackage ./default.nix {tg_owt = tg_owt.packages.${system}.default;};
+      ayugram-desktop = pkgs.kdePackages.callPackage ./package/default.nix {
+        tg_owt = tg_owt.packages.${system}.default;
+      };
     in {
       inherit ayugram-desktop;
       default = ayugram-desktop;
