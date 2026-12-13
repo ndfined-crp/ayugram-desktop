@@ -22,7 +22,7 @@ jobs:
         run: |
           latest="$(gh api "repos/AyuGram/AyuGramDesktop/releases/latest" --jq '.tag_name')"
           latest="${latest#v}"
-          current="$(awk -F'"' '/^  version = / {print $2; exit}' unwrapped.nix)"
+          current="$(awk -F'"' '/^  version = / {print $2; exit}' package/unwrapped.nix)"
 
           echo "Current version: $current"
           echo "Latest version: $latest"
@@ -56,8 +56,8 @@ jobs:
 
           hash="$(nix run nixpkgs#nix-prefetch-github -- AyuGram AyuGramDesktop --rev "v${latest}" --fetch-submodules --json | jq -r .hash)"
 
-          sed -i "s|^  version = \".*\";|  version = \"${latest}\";|" unwrapped.nix
-          sed -i "s|hash = \".*\";|hash = \"${hash}\";|" unwrapped.nix
+          sed -i "s|^  version = \".*\";|  version = \"${latest}\";|" package/unwrapped.nix
+          sed -i "s|hash = \".*\";|hash = \"${hash}\";|" package/unwrapped.nix
 
           echo "Updated to ${latest}, hash=${hash}"
 
@@ -88,7 +88,7 @@ jobs:
           branch: "update-ayugram-desktop"
           delete-branch: true
           add-paths: |
-            unwrapped.nix
+            package/unwrapped.nix
             flake.lock
           commit-message: "feat: ${{ steps.check.outputs.current-version }}->${{ steps.version.outputs.value }}"
           title: "feat: ${{ steps.check.outputs.current-version }}->${{ steps.version.outputs.value }}"
