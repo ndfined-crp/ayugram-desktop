@@ -54,7 +54,8 @@ nix run github:ndfined-crp/ayugram-desktop
   inputs = {
     ayugram-desktop = {
       url = "github:ndfined-crp/ayugram-desktop";
-      inputs.nixpkgs.follows = "nixpkgs";
+      # Убивает попадания в бинарный кеш, заставляя пересобирать под локальный nixpkgs
+      # inputs.nixpkgs.follows = "nixpkgs";
     };
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
   };

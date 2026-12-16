@@ -55,7 +55,8 @@ share the same revision:
   inputs = {
     ayugram-desktop = {
       url = "github:ndfined-crp/ayugram-desktop";
-      inputs.nixpkgs.follows = "nixpkgs";
+      # Breaks upstream binary cache hits by forcing a rebuild against local nixpkgs
+      # inputs.nixpkgs.follows = "nixpkgs";
     };
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
   };
