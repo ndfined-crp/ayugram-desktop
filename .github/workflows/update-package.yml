@@ -57,9 +57,29 @@ jobs:
           hash="$(nix run nixpkgs#nix-prefetch-github -- AyuGram AyuGramDesktop --rev "v${latest}" --fetch-submodules --json | jq -r .hash)"
 
           sed -i "s|^  version = \".*\";|  version = \"${latest}\";|" package/unwrapped.nix
-          sed -i "s|hash = \".*\";|hash = \"${hash}\";|" package/unwrapped.nix
+          sed -i "/fetchFromGitHub {/,/};/s|hash = \".*\";|hash = \"${hash}\";|" package/unwrapped.nix
 
           echo "Updated to ${latest}, hash=${hash}"
+
+          # The vendored Rust dependencies of the widget helper change when the
+          # twidget submodule moves, so refresh the cargoDeps hash on mismatch.
+          vendor_ok=false
+          for _ in 1 2; do
+            if vendor_output="$(nix build --print-build-logs .#ayugram-desktop.unwrapped.cargoDeps 2>&1)"; then
+              vendor_ok=true
+              break
+            fi
+            got="$(printf '%s\n' "$vendor_output" | sed -n 's/.*got:[[:space:]]*\(sha256-[^[:space:]]*\).*/\1/p' | tail -n 1)"
+            if [ -z "$got" ]; then
+              printf '%s\n' "$vendor_output" >&2
+              exit 1
+            fi
+            sed -i "/fetchCargoVendor {/,/};/s|hash = \".*\";|hash = \"${got}\";|" package/unwrapped.nix
+          done
+          if [ "$vendor_ok" != true ]; then
+            echo "Failed to refresh cargoDeps hash" >&2
+            exit 1
+          fi
 
       - name: "Verify build"
         if: steps.check.outputs.update == 'true'
@@ -95,7 +115,7 @@ jobs:
           body: |
             Automated update of `ayugram-desktop` to [`v${{ steps.version.outputs.value }}`](https://github.com/AyuGram/AyuGramDesktop/releases/tag/v${{ steps.version.outputs.value }}).
 
-            Version and source hash were bumped with `nix-prefetch-github`.
+            Version and source hash were bumped with `nix-prefetch-github`, and the `cargoDeps` hash was refreshed when needed.
 
       - name: "Enable auto-merge"
         if: "steps.pr.outputs.pull-request-number != ''"
