@@ -3,11 +3,13 @@
 [🇺🇸 English](README.md) · **🇷🇺 Русский**
 
 > AyuGram для Nix — самый «родной» способ запустить [AyuGram], форк
-> Telegram Desktop с кучей возможностей, на NixOS и других Linux-системах.
+> Telegram Desktop с кучей возможностей, на NixOS, других Linux-системах
+> и macOS.
 
 [AyuGram]: https://github.com/AyuGram/AyuGramDesktop
 
 [![Platforms](https://img.shields.io/badge/Linux-x86__64%20and%20aarch64-informational?logo=linux&logoColor=white&style=flat-square)](-)
+[![Platforms](https://img.shields.io/badge/macOS-Apple%20Silicon-informational?logo=apple&logoColor=white&style=flat-square)](-)
 [![Flake](https://img.shields.io/badge/nix-flake-blueviolet?logo=nixos&logoColor=white&style=flat-square)](https://nixos.wiki/wiki/Flakes)
 [![License](https://img.shields.io/badge/license-GPL--3-blue?logo=opensourceinitiative&logoColor=white&style=flat-square)](https://www.gnu.org/licenses/gpl-3.0)
 [![Cachix](https://img.shields.io/badge/cachix-ayugram--desktop-7c77f8?style=flat-square)](https://app.cachix.org/cache/ayugram-desktop)
@@ -26,10 +28,11 @@
 
 ## Требования
 
-| Требование                     | Примечание                           |
-| ------------------------------ | ------------------------------------ |
-| Nix с включёнными [flakes]     | из коробки работает `nixos-unstable` |
-| Linux · `x86_64` или `aarch64` | другие платформы CI не покрывает     |
+| Требование                       | Примечание                              |
+| ------------------------------- | --------------------------------------- |
+| Nix с включёнными [flakes]      | из коробки работает `nixos-unstable`    |
+| Linux · `x86_64` или `aarch64`   | покрыто CI                              |
+| macOS · Apple Silicon (`aarch64`)| покрыто CI; Intel-маки — нет            |
 
 [flakes]: https://nixos.org/wiki/Flakes
 
@@ -112,7 +115,8 @@ nix = {
 `tdesktop` на него не влияет.
 
 **Какие платформы поддерживаются?**
-`x86_64-linux` и `aarch64-linux`. Остальные без CI и тестового устройства.
+`x86_64-linux`, `aarch64-linux` и `aarch64-darwin` (Apple Silicon).
+Остальные без покрытия CI.
 
 **А что с отчётами о падениях?**
 Без изменений. Идут туда, куда AyuGram отправляет их обычно; ничего не
