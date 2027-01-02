@@ -3,11 +3,12 @@
 **🇺🇸 English** · [🇷🇺 Русский](README.ru.md)
 
 > AyuGram for Nix — the first-class way to run [AyuGram], a feature-rich
-> Telegram Desktop fork, on NixOS and other Linux distributions.
+> Telegram Desktop fork, on NixOS, other Linux distributions, and macOS.
 
 [AyuGram]: https://github.com/AyuGram/AyuGramDesktop
 
 [![Platforms](https://img.shields.io/badge/Linux-x86__64%20and%20aarch64-informational?logo=linux&logoColor=white&style=flat-square)](-)
+[![Platforms](https://img.shields.io/badge/macOS-Apple%20Silicon-informational?logo=apple&logoColor=white&style=flat-square)](-)
 [![Flake](https://img.shields.io/badge/nix-flake-blueviolet?logo=nixos&logoColor=white&style=flat-square)](https://nixos.wiki/wiki/Flakes)
 [![License](https://img.shields.io/badge/license-GPL--3-blue?logo=opensourceinitiative&logoColor=white&style=flat-square)](https://www.gnu.org/licenses/gpl-3.0)
 [![Cachix](https://img.shields.io/badge/cachix-ayugram--desktop-7c77f8?style=flat-square)](https://app.cachix.org/cache/ayugram-desktop)
@@ -27,10 +28,11 @@ application itself.
 
 ## Requirements
 
-| Requirement                   | Notes                                 |
-| ----------------------------- | ------------------------------------- |
-| Nix with [flakes] enabled     | `nixos-unstable` works out of the box |
-| Linux · `x86_64` or `aarch64` | other platforms are not covered by CI |
+| Requirement                        | Notes                                  |
+| ---------------------------------- | -------------------------------------- |
+| Nix with [flakes] enabled          | `nixos-unstable` works out of the box  |
+| Linux · `x86_64` or `aarch64`      | covered by CI                          |
+| macOS · Apple Silicon (`aarch64`)  | covered by CI; Intel Macs are not      |
 
 [flakes]: https://nixos.org/wiki/Flakes
 
@@ -112,7 +114,8 @@ No — AyuGram is built from its own tree. That also means a broken `tdesktop`
 update never affects it.
 
 **Which platforms are supported?**
-`x86_64-linux` and `aarch64-linux`. Other platforms lack CI and a test device.
+`x86_64-linux`, `aarch64-linux`, and `aarch64-darwin` (Apple Silicon).
+Anything else lacks CI coverage.
 
 **What about crash reports?**
 Untouched. They go wherever AyuGram normally sends them; nothing is redirected.
